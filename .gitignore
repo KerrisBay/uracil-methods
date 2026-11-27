@@ -1,0 +1,21 @@
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Stan sampling output
+*.csv
+
+# R temporary files
+.Rhistory
+.RData
+
+# Quarto cache
+.quarto/
+
+# Temporary files
+*.tmp
+*.log
+
+# Sensitive data
+data/experimental/
+.Rproj.user
