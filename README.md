@@ -1,4 +1,4 @@
-# Simple Quarto + CmdStanR template
+# Uracil methods comparison
 
 This template uses **one current analysis** with fixed filenames. It separates data preparation, Stan source, sampling, and reporting.
 

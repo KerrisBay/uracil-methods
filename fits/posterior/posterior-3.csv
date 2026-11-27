@@ -2,7 +2,7 @@
 # stan_version_minor = 39
 # stan_version_patch = 0
 # model = model_model
-# start_datetime = 2026-11-21 23:13:49 UTC
+# start_datetime = 2026-11-27 19:58:19 UTC
 # method = sample (Default)
 #   sample
 #     num_samples = 2000
@@ -31,16 +31,16 @@
 #     num_chains = 1 (Default)
 # id = 3
 # data
-#   file = C:/Users/Lynx/AppData/Local/Temp/RtmpATILGg/standata-3f607ef31b43.json
+#   file = C:/Users/Lynx/AppData/Local/Temp/RtmpUFaNZ2/standata-8e89244fba.json
 # init = 2 (Default)
 # random
 #   seed = 456
 # output
-#   file = D:/workR/Blog/stan_quarto_template_simple/fits/posterior/posterior-3.csv
+#   file = D:/workR/Blog/Projects/Uracil/uracil-methods/fits/posterior/posterior-3.csv
 #   diagnostic_file =  (Default)
 #   refresh = 200
 #   sig_figs = 8 (Default)
-#   profile_file = D:/workR/Blog/stan_quarto_template_simple/fits/posterior/model-profile-3.csv
+#   profile_file = D:/workR/Blog/Projects/Uracil/uracil-methods/fits/posterior/model-profile-3.csv
 #   save_cmdstan_config = false (Default)
 # num_threads = 1 (Default)
 # stanc_version = stanc3 v2.39.0
@@ -2052,6 +2052,6 @@ lp__,accept_stat__,stepsize__,treedepth__,n_leapfrog__,divergent__,energy__,alph
 0.37997131,0.93779087,0.65481801,3,7,0,0.73839475,0.73158935,1.3124813,0.63137109,-3.4907496,-1.3288433,-1.5027658,-1.4625202,-3.0164517,-1.1217651,-2.3383651,-1.5128815,-1.5059549,-1.4224276,-1.4300568,-0.8095468,-0.49175649,-0.68419261,-0.70527382,-1.0935526,-0.94190187,-1.4053631,0.27655751,0.45714129,-1.3116498,-0.78642823,0.35184191,-0.62147869,0.0055147333,-0.12338355,0.073608814,1.6749855,0.053572784,0.2062014,0.12231297,-0.36160388,1.0763299,-1.1362861,0.18102846,0.18223402,0.10894655,0.20007231,0.84535246,2.1299407,1.8184021,1.0535635,0.85986623,2.1523997,1.0078765,1.4375539,0.86054481,0.11835771,2.1890029,2.5060235,2.1737684,1.572304,2.8065329,3.3650208,1.7257724,1.7894159,1.6345388,2.4891477,2.8001339,2.488046,2.2137587,2.267716,1.1436258,2.9644451,1.8468264,3.4100697,2.9862622,3.9833485,2.4538265,1.5236376,2.5569032,4.092462,2.0628818,2.8268959,2.7805392,2.9605517,2.6889054,3.2502183,3.4415108,4.0014038
 # 
 #  Elapsed Time: 0.019 seconds (Warm-up)
-#                0.202 seconds (Sampling)
-#                0.221 seconds (Total)
+#                0.226 seconds (Sampling)
+#                0.245 seconds (Total)
 # 
