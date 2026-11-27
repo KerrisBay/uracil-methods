@@ -1,6 +1,5 @@
 ---
-title: "Bayesian model report"
-subtitle: "Quarto + CmdStanR"
+title: "Uracil methods comparison"
 
 ---
 

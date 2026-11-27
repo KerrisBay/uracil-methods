@@ -3,11 +3,11 @@ project:
   output-dir: docs
 
 website:
-  title: "Stan model development"
+  title: "Bayesian inference"
   navbar:
     left:
       - href: index.qmd
-        text: Home
+        text: Main
 date: today
 date-format: "D MMMM YYYY"
 

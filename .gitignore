@@ -1,24 +1,6 @@
-
+# Quarto
 /.quarto/
 **/*.quarto_ipynb
-
-# Stan sampling output
-*.csv
-
-# R temporary files
-.Rhistory
-.RData
-
-# Quarto cache
-.quarto/
-
-# Temporary files
-*.tmp
-*.log
-
-# Sensitive data
-data/experimental/
-.Rproj.user
 
 # RStudio
 .Rproj.user/
@@ -26,8 +8,17 @@ data/experimental/
 .RData
 .Ruserdata
 
-# Quarto
-.quarto/
+# Stan sampling output
+# Ignore CmdStan CSV output only if stored in dedicated directories
+fits/*/csv/
+fits/*/*/csv/
+
+# Sensitive data
+data/experimental/
+
+# Temporary files
+*.tmp
+*.log
 
 # Operating system
 .DS_Store
