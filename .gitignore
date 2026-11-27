@@ -19,3 +19,16 @@
 # Sensitive data
 data/experimental/
 .Rproj.user
+
+# RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Quarto
+.quarto/
+
+# Operating system
+.DS_Store
+Thumbs.db
