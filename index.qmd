@@ -62,30 +62,71 @@ draws_plot <- draws %>%
 %%| fig-width: 6.5
 %%| fig-align: center
 
+
 flowchart LR
 
-    SSD[SSD]
+    %% Shared sample and stock
+    C((Native uracil<br/>concentration C))
+    U3[U+3 stock solution<br/>shared concentration S]
 
-    Z((Latent Process))
-    CTQ[CTQ]
+    %% LC-MS/MS
+    subgraph LCMS["LC-MS/MS — Surrogate analyte"]
+        direction TB
 
-    HCC[HCC]
-    PANSS[PANSS]
-    PSS[PSS]
+        CAL[Calibration solutions<br/>Known U+3 concentrations]
+        IS1[U+6 internal standard<br/>Constant concentration]
+        R_CAL[U+3 / U+6<br/>peak-area ratio]
 
-    SSD --> |"<span style='font-size:30px; color:#ff0055;'>t<sub>0</sub></span>"| Z
-    CTQ --> |"<span style='font-size:30px; color:#ff0055;'>λ</span>"| Z
+        PLASMA1[Plasma aliquot]
+        IS2[U+6 internal standard<br/>Constant concentration]
+        R_UNK[Native U / U+6<br/>peak-area ratio]
 
-    Z --> HCC
-    Z --> PANSS
-    Z --> PSS
-    
-    style SSD fill:#f55,stroke:#333,stroke-width:2px
-    style CTQ fill:#f55,stroke:#333,stroke-width:2px
-    style Z fill:#bbf,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5
-    style HCC fill:#9f9,stroke:#333,stroke-width:2px
-    style PANSS fill:#9f9,stroke:#333,stroke-width:2px
-    style PSS fill:#9f9,stroke:#333,stroke-width:2px
+        CAL --> R_CAL
+        IS1 --> R_CAL
+
+        PLASMA1 --> R_UNK
+        IS2 --> R_UNK
+    end
+
+    %% CE-UV
+    subgraph CE["CE-UV — Standard addition"]
+        direction TB
+
+        PLASMA2[Plasma aliquot]
+        ADD[U+3 standard additions<br/>Known added volumes]
+        DIL[Final concentrations<br/>Including dilution]
+        RESP[UV response]
+
+        PLASMA2 --> DIL
+        ADD --> DIL
+        DIL --> RESP
+    end
+
+    %% Shared dependencies
+    C --> PLASMA1
+    C --> PLASMA2
+
+    U3 --> CAL
+    U3 --> ADD
+
+    %% Concentration inference
+    R_CAL --> LC_EST((LC-MS/MS<br/>concentration))
+    R_UNK --> LC_EST
+
+    RESP --> CE_EST((CE-UV<br/>concentration))
+
+    LC_EST --> DIFF[Method comparison<br/>Posterior difference]
+    CE_EST --> DIFF
+
+    %% Styling
+    style C fill:#bbf,stroke:#333,stroke-width:2px,stroke-dasharray:5 5
+    style U3 fill:#f55,stroke:#333,stroke-width:2px
+    style LC_EST fill:#9f9,stroke:#333,stroke-width:2px
+    style CE_EST fill:#9f9,stroke:#333,stroke-width:2px
+    style DIFF fill:#bbf,stroke:#333,stroke-width:2px
+
+
+
 
 ```
 
@@ -239,6 +280,7 @@ fit$summary() |>
 # Provenance
 
 ```{r}
+
 #| label: provenance
 
 provenance <- tibble(
