@@ -133,13 +133,14 @@ flowchart LR
 
 # Stan implementation	Stan code and explanation
 
-
+::: {.callout-note title="Stan code - click to display" appearance=minimal collapse=true}
 
 ```{r}
 #| label: stan-source
 #| echo: false
 #| results: asis
 #| cache: false
+#| code-fold: true
 
 # The following is the exact Stan source copied to `fits/model.stan` by the most recent successful fitting-script execution.
 
@@ -152,6 +153,8 @@ cat(
 )
 
 ```
+
+:::
 
 # Posterior 
 

@@ -30,7 +30,6 @@ format:
       toggle: false
     code-link: true
     code-block-bg: false
-    code-block-border-left: "#31BAE9"
     highlight-style: arrow
     embed-resources: true
   typst: 
