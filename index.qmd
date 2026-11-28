@@ -43,7 +43,7 @@ metadata <- readRDS(here("fits", "metadata.rds"))
 
 draws <- as_draws_df(fit)
 draws_plot <- draws %>% 
-  slice_sample(n = 500)
+  slice_sample(n = 900)
 
 # draws_prior <- as_draws_df(fit_prior)
 # draws_prior_plot <- draws_prior %>% 
@@ -159,6 +159,23 @@ cat(
 # Posterior 
 
 ```{r}
+#| include: false
+
+
+method_conc_plot <- draws_plot %>%
+  select(matches("^C_(lcms|ce)")) %>%
+  mutate(draw = row_number()) %>%
+  pivot_longer(
+    cols = -draw,
+    names_to = c(".value", "index"),
+    names_pattern = "^C_(lcms|ce)_?(.*)$"
+  )
+
+```
+
+
+
+```{r}
 
 
 draws %>% select(starts_with("ratio")) %>% 
@@ -172,6 +189,35 @@ draws %>% select(contains("difference")) %>%
   pivot_longer(-draw) %>% 
   ggplot(aes(value)) +
   geom_histogram(bins = 100)
+
+
+method_conc_plot %>% 
+  ggplot(aes(lcms, ce)) +
+  stat_density_2d(aes(fill = after_stat(ndensity)), geom = "raster", bins = 10, contour = FALSE) +
+  geom_point() +
+  geom_abline(lty = 2) +
+  coord_fixed()
+
+method_conc_plot %>% 
+  ggplot(aes(lcms, ce)) +
+  geom_point() + 
+  facet_wrap(~ index)
+
+method_conc_plot %>% 
+  mutate(avg = rowMeans(pick(lcms, ce), na.rm = TRUE),
+         diff = (lcms - ce)/avg,
+         avg_grand = mean(diff),
+         avg_se = sd(diff),
+         avg_high = avg_grand + 1.96 * avg_se,
+         avg_low = avg_grand - 1.96 * avg_se) %>% 
+  ggplot(aes(avg, diff)) +
+  geom_point() +
+  geom_abline(intercept = 0, slope = 0, lty = 3) +
+  geom_hline(aes(yintercept = avg_grand), lty = 2, linewidth = 1) +
+  geom_hline(aes(yintercept = avg_high), lty = 4, linewidth = 1.5, color = "lightgreen") +
+  geom_hline(aes(yintercept = avg_low), lty = 4, linewidth = 1.5, color = "lightgreen") +
+  labs(y = "Relative difference",
+       x = "Mean")
 
 ```
 

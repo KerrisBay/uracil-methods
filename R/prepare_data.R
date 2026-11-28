@@ -8,7 +8,7 @@ set.seed(123)
 # 1. Experimental design
 # --------------------------------------------------
 
-N_sample <- 20
+N_sample <- 10
 N_cal <- 6
 N_add <- 6
 
@@ -16,7 +16,7 @@ N_add <- 6
 S_nom <- 100
 
 # Relative uncertainty of the stock concentration
-stock_rel_sd <- 0.02
+stock_rel_sd <- 0.001
 
 # Initial sample volume (mL)
 V0 <- rep(1, N_sample)
@@ -42,15 +42,15 @@ S_true <- S_nom * stock_scale_true
 C_true <- runif(N_sample, 0.5, 5)
 
 # Relative LC-MS bias (log scale)
-delta_true <- 0.10
+delta_true <- -0.0
 
 # LC-MS calibration
-a_lcms <- 0.02
+a_lcms <- 0.0
 b_lcms <- 0.8
 sigma_lcms <- 0.015
 
 # CE standard-addition response
-a_ce <- 0.05
+a_ce <- 0.0
 b_ce <- 0.15
 sigma_ce <- 0.015
 
