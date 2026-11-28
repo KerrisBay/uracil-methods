@@ -38,7 +38,7 @@ mod <- cmdstan_model(
 )
 
 # Archive the exact source used by this fitting script.
-# file.copy(model_file, here("fits", "model.stan"), overwrite = TRUE)
+file.copy(model_file, here("fits", "model_for_quarto.stan"), overwrite = TRUE)
 
 # # ---- Prior predictive sampling ------------------------------------------------
 # 
@@ -95,7 +95,6 @@ metadata <- list(
   data_file = "data/stan_data.rds",
   model_sha256 = digest::digest(model_file, algo = "sha256", file = TRUE),
   data_sha256 = digest::digest(data_file, algo = "sha256", file = TRUE),
-  seeds = c(prior = seed_prior, posterior = seed_posterior),
   sampling = sampling,
   R_version = R.version.string,
   cmdstan_version = cmdstan_version(),

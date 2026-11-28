@@ -98,16 +98,18 @@ flowchart LR
 #| label: stan-source
 #| echo: false
 #| results: asis
+#| cache: false
 
 # The following is the exact Stan source copied to `fits/model.stan` by the most recent successful fitting-script execution.
 
-stan_source <- readLines(here("fits", "model.stan"), warn = FALSE)
+stan_source <- readLines(here("fits", "model_for_quarto.stan"), warn = FALSE)
 cat(
   "```stan\n",
   paste(stan_source, collapse = "\n"),
   "\n```\n",
   sep = ""
 )
+
 ```
 
 # Posterior 
@@ -135,6 +137,7 @@ draws %>% select(contains("difference")) %>%
 ## Prior predictive checks
 
 ```{r}
+#| eval: false
 #| label: prior-predictive-plot
 #| fig-cap: "Prior predictive replicated outcomes."
 
@@ -155,6 +158,7 @@ bayesplot::ppc_dens_overlay(
 ## Simulated data
 
 ```{r}
+#| eval: false
 #| label: data-simulation
 
 tibble(
@@ -171,6 +175,7 @@ tibble(
 ## Experimental data
 
 ```{r}
+#| eval: false
 #| label: data-real
 
 tibble(
@@ -200,6 +205,7 @@ fit$diagnostic_summary()
 ## Posterior predictive checks	Does the model reproduce relevant features?
 
 ```{r}
+#| eval: false
 #| label: posterior-predictive-plot
 #| fig-cap: "Posterior predictive replicated outcomes."
 
@@ -238,15 +244,12 @@ fit$summary() |>
 provenance <- tibble(
   item = c(
     "Date", "Model SHA-256", "Data SHA-256",
-    "Prior seed", "Posterior seed",
     "CmdStan", "CmdStanR", "R"
   ),
   value = c(
     as.character(metadata$date),
     metadata$model_sha256,
     metadata$data_sha256,
-    metadata$seeds[["prior"]],
-    metadata$seeds[["posterior"]],
     metadata$cmdstan_version,
     metadata$cmdstanr_version,
     metadata$R_version
