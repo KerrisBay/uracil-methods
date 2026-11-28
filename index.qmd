@@ -36,7 +36,7 @@ theme_update(text = element_text(size = 24),
 
 
 # Reporting only: do not compile or sample here.
-fit_prior <- readRDS(here("fits", "prior", "fit.rds"))
+# fit_prior <- readRDS(here("fits", "prior", "fit.rds"))
 fit <- readRDS(here("fits", "posterior", "fit.rds"))
 stan_data <- readRDS(here("data", "stan_data.rds"))
 metadata <- readRDS(here("fits", "metadata.rds"))
@@ -45,9 +45,9 @@ draws <- as_draws_df(fit)
 draws_plot <- draws %>% 
   slice_sample(n = 500)
 
-draws_prior <- as_draws_df(fit_prior)
-draws_prior_plot <- draws_prior %>% 
-  slice_sample(n = 500)
+# draws_prior <- as_draws_df(fit_prior)
+# draws_prior_plot <- draws_prior %>% 
+#   slice_sample(n = 500)
 
 # This report reads the latest saved prior and posterior fits. # It does not compile the Stan model or launch sampling. To generate fresh draws, run `fit_model.R` deliberately.
 
@@ -109,6 +109,26 @@ cat(
   sep = ""
 )
 ```
+
+# Posterior 
+
+```{r}
+
+
+draws %>% select(starts_with("ratio")) %>% 
+  mutate(draw = 1:n()) %>% 
+  pivot_longer(-draw) %>% 
+  ggplot(aes(value)) +
+  geom_histogram(bins = 100)
+
+draws %>% select(contains("difference")) %>% 
+  mutate(draw = 1:n()) %>% 
+  pivot_longer(-draw) %>% 
+  ggplot(aes(value)) +
+  geom_histogram(bins = 100)
+
+```
+
 
 # Prior 
 

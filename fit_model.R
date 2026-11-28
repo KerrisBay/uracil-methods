@@ -8,8 +8,6 @@ library(digest)
 
 # ---- Settings ----------------------------------------------------------------
 
-seed_prior <- 123
-seed_posterior <- 456
 
 sampling <- list(
   chains = 4,
@@ -40,32 +38,31 @@ mod <- cmdstan_model(
 )
 
 # Archive the exact source used by this fitting script.
-file.copy(model_file, here("fits", "model.stan"), overwrite = TRUE)
+# file.copy(model_file, here("fits", "model.stan"), overwrite = TRUE)
 
-# ---- Prior predictive sampling ------------------------------------------------
+# # ---- Prior predictive sampling ------------------------------------------------
+# 
+# fit_prior <- do.call(
+#   mod$sample,
+#   c(
+#     list(
+#       data = c(stan_data, list(prior_only = 1L)),
+#       output_dir = here("fits", "prior"),
+#       output_basename = "prior",
+#       save_warmup = FALSE
+#     ),
+#     sampling
+#   )
+# )
 
-fit_prior <- do.call(
-  mod$sample,
-  c(
-    list(
-      data = c(stan_data, list(prior_only = 1L)),
-      seed = seed_prior,
-      output_dir = here("fits", "prior"),
-      output_basename = "prior",
-      save_warmup = FALSE
-    ),
-    sampling
-  )
-)
-
-# Save to a temporary RDS first; replace the current object only after success.
-prior_tmp <- here("fits", "prior", "fit_new.rds")
-prior_final <- here("fits", "prior", "fit.rds")
-
-fit_prior$save_object(prior_tmp)
-
-if (file.exists(prior_final)) file.remove(prior_final)
-stopifnot(file.rename(prior_tmp, prior_final))
+# # Save to a temporary RDS first; replace the current object only after success.
+# prior_tmp <- here("fits", "prior", "fit_new.rds")
+# prior_final <- here("fits", "prior", "fit.rds")
+# 
+# fit_prior$save_object(prior_tmp)
+# 
+# if (file.exists(prior_final)) file.remove(prior_final)
+# stopifnot(file.rename(prior_tmp, prior_final))
 
 # ---- Posterior sampling -------------------------------------------------------
 
@@ -74,7 +71,6 @@ fit <- do.call(
   c(
     list(
       data = c(stan_data, list(prior_only = 0L)),
-      seed = seed_posterior,
       output_dir = here("fits", "posterior"),
       output_basename = "posterior",
       save_warmup = FALSE
