@@ -3,6 +3,8 @@ title: "Uracil methods comparison"
 
 ---
 
+# Setup
+
 ```{r}
 #| label: setup
 #| include: false
@@ -40,10 +42,12 @@ theme_update(text = element_text(size = 24),
 fit <- readRDS(here("fits", "posterior", "fit.rds"))
 stan_data <- readRDS(here("data", "stan_data.rds"))
 metadata <- readRDS(here("fits", "metadata.rds"))
+simdata_lcms <- readRDS(here("data", "sim", "sim_data_lcms.rds"))
+simdata_ceuv <- readRDS(here("data", "sim", "sim_data_ceuv.rds"))
 
 draws <- as_draws_df(fit)
 draws_plot <- draws %>% 
-  slice_sample(n = 900)
+  slice_sample(n = 500)
 
 # draws_prior <- as_draws_df(fit_prior)
 # draws_prior_plot <- draws_prior %>% 
@@ -57,6 +61,9 @@ draws_plot <- draws %>%
 #  Research question	What are we trying to estimate?
 
 # Generative model	Assumptions, dependencies, DAG
+
+{{< include theory/_equations.qmd >}}
+
 
 ```{mermaid}
 %%| fig-width: 6.5
@@ -153,8 +160,20 @@ cat(
 )
 
 ```
-
 :::
+
+
+# Data 
+
+```{r}
+simdata_lcms %>% 
+  gt()
+
+simdata_lcms %>% 
+  kable()
+
+```
+
 
 # Posterior 
 
@@ -173,6 +192,13 @@ method_conc_plot <- draws_plot %>%
 
 ```
 
+```{r}
+method_conc_plot %>% 
+  ggplot(aes(lcms)) +
+  geom_histogram(bins = 30) +
+  facet_wrap(~ index, scale = "free")
+
+```
 
 
 ```{r}
@@ -220,6 +246,62 @@ method_conc_plot %>%
        x = "Mean")
 
 ```
+
+# Surrogate analyte calibration curve 
+
+```{r}
+
+cal_data <- simdata_lcms %>% 
+  filter(sample_type == "calibration")
+
+draws_plot %>% 
+  select(matches("^a_lc|^b_lc")) %>% 
+  mutate(draw = row_number()) %>% 
+  expand_grid(x_conc = cal_data %>% pull(x_true)) %>% 
+  mutate(y_cal_rep = a_lcms + b_lcms * x_conc) %>% 
+  ggplot(aes(x_conc, y_cal_rep)) +
+  geom_line(aes(group = draw), alpha = 0.4, color = "skyblue") +
+  geom_point(aes(x_true, y_obs), data = cal_data)
+
+```
+
+# Standard addition curves
+
+```{r}
+sa_rep_data <- draws_plot %>% 
+  select(matches("^a_ce|^b_ce|^C_ce")) %>% 
+  mutate(draw = row_number()) %>% 
+  pivot_longer(
+    cols = matches("^C_ce"),
+    names_to = c(".value", "sample_id"),
+    names_pattern = "(C_ce)\\[(\\d+)\\]"
+  ) %>% 
+  mutate(sample_id = as.integer(sample_id)) %>% 
+  inner_join(
+    simdata_ceuv %>% 
+      distinct(sample_id, addition, V0, v, s, c_added, y_sa),
+    by = "sample_id",
+    relationship = "many-to-many"
+  ) %>% 
+  mutate(
+    c_native = C_ce * V0 / (V0 + v),
+    c_total = c_native + c_added,
+    y_rep = a_ce + b_ce * c_total
+  )
+
+sa_rep_data %>% 
+  ggplot(aes(c_added, y_sa)) +
+  geom_line(
+    aes(x = c_added, y = y_rep, group = paste(draw, sample_id)),
+    alpha = 0.1,
+    color = "skyblue"
+  ) +
+  geom_point() +
+  facet_wrap(~ sample_id) +
+  geom_vline(xintercept = 0)
+
+```
+
 
 
 # Prior 
