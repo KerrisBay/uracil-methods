@@ -1,6 +1,7 @@
 ---
 format: html
 toc: true
+number-sections: true
 ---
 
 ## Notation and experimental design
@@ -142,6 +143,19 @@ The intercept, slope and residual standard deviation are shared across samples a
 
 The model jointly estimates the unknown initial concentrations $C_i$ and the CE-UV calibration parameters ($\alpha_{CE}, \beta_{CE}, \sigma_{CE}$).
 
+However, the intercept and concentrations are confounded. Imagine increasing intercept and decreasing all native uracil concentrations $C_i$. 
+
+$$\alpha^* = \alpha + \phi$$
+
+$$C_i^* = C_i - \frac{\phi}{\beta}$$
+
+Then:
+
+$$\alpha^* + \beta C_i^* = \alpha + \phi + \beta \left( C_i - \frac{\phi}{\beta} \right) =  \alpha + \beta C_i$$
+
+This confounding is often assumed to be nonexisting and this assumption is justified by independently assessing and correcting for background interference. The prior for ($\alpha$) should reflect the expected residual background response.
+
+
 ## Measurement error in the calibration standard {#sec-measure}
 
 Both analytical approaches rely on the same U+3 stock solution. Therefore, uncertainty in its actual concentration represents a shared source of measurement uncertainty. This uncertainty is incorporated into the model using a common multiplicative scaling factor $\eta$, which is propagated through the respective dilution schemes used to prepare the LC-MS calibration standards and CE-UV standard additions.
@@ -281,7 +295,9 @@ $$
 corresponds to identical concentration scales, while values above or below one indicate systematic differences between LC-MS and CE-UV:
 
 $\delta = 0$ no relative method bias.
+
 $\delta > 0$ LC-MS estimates higher concentrations.
+
 $\delta < 0$ LC-MS estimates lower concentrations. 
 
 The corresponding absolute difference for sample $(i)$ is
