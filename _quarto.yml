@@ -7,7 +7,7 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: Main
+        text: Home
 date: today
 date-format: "D MMMM YYYY"
 
@@ -32,11 +32,17 @@ format:
     code-block-bg: false
     highlight-style: arrow
     embed-resources: true
+    format-links:
+    - html
+    - format: typst
+      text: PDF
+      icon: file-pdf
   typst: 
     fontsize: 11pt
     keep-typ: false
     toc: true
     toc-depth: 5
+    number-sections: true
     fig-width: 11
     fig-height: 8
     code-annotations: false
@@ -52,11 +58,6 @@ format:
       - top=0mm
       - left=0mm
       - right=0mm
-format-links:
-  - html
-  - format: typst
-    text: PDF
-    icon: file-pdf
 execute:
   echo: true
   warning: false
