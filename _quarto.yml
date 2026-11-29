@@ -37,8 +37,8 @@ format:
     keep-typ: false
     toc: true
     toc-depth: 5
-    fig-width: 17
-    fig-height: 10
+    fig-width: 11
+    fig-height: 8
     code-annotations: false
     fig-cap-location: bottom
     tbl-cap-location: top
