@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>equations</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="_equations_files/libs/clipboard/clipboard.min.js"></script>
+<script src="_equations_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="_equations_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="_equations_files/libs/quarto-html/popper.min.js"></script>
+<script src="_equations_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="_equations_files/libs/quarto-html/anchor.min.js"></script>
+<link href="_equations_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="_equations_files/libs/quarto-html/quarto-syntax-highlighting-e53b8d1e9b4270cd86bfb5ab1b538118.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="_equations_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="_equations_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="_equations_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="shared-generative-model" class="level1">
+<h1>Shared generative model</h1>
+<section id="notation-and-experimental-design" class="level2">
+<h2 class="anchored" data-anchor-id="notation-and-experimental-design">Notation and experimental design</h2>
+<p>The concentration of native uracil in plasma sample <span class="math inline">\(i\)</span> is denoted by <span class="math inline">\(C_i\)</span>. Each plasma sample is analyzed using LC-MS/MS and CE-UV.</p>
+<p>LC-MS/MS uses isotopically labelled uracil U+3 as a surrogate analyte and U+6 as an internal standard. CE-UV uses U+3 for standard addition but cannot distinguish between native uracil and the added surrogate analyte.</p>
+<p>The concentration of the U+3 stock solution is denoted by <span class="math inline">\(S\)</span>. Its uncertainty in preparation is retained as a model parameter because the same stock solution is used for both calibration procedures (see <a href="#sec-measure" class="quarto-xref">Section&nbsp;1.4</a>).</p>
+<p>The principal quantities are:</p>
+<ul>
+<li><span class="math inline">\((C_i)\)</span>: native uracil concentration in each plasma sample <span class="math inline">\(i\)</span>.</li>
+<li><span class="math inline">\((S)\)</span>: U+3 stock concentration.</li>
+<li><span class="math inline">\((I_6)\)</span>: U+6 concentration used as the LC-MS/MS internal standard.</li>
+<li><span class="math inline">\((\alpha_m,\beta_m,\sigma_m)\)</span>: intercept, slope and residual standard deviation for the given analytical method <span class="math inline">\(m\)</span>.</li>
+</ul>
+</section>
+<section id="lc-msms-surrogate-analyte-calibration" class="level2">
+<h2 class="anchored" data-anchor-id="lc-msms-surrogate-analyte-calibration">LC-MS/MS: surrogate-analyte calibration</h2>
+<section id="calibration-model" class="level3">
+<h3 class="anchored" data-anchor-id="calibration-model">Calibration model</h3>
+<p>The LC-MS/MS calibration is based on the relationship between the concentration ratio of U+3 to U+6 and the corresponding measured signal ratio expressed as the peak area ratio.</p>
+<p>For calibration standard <span class="math inline">\(l\)</span>, the concentration ratio is</p>
+<p><span class="math display">\[
+x_l^{\mathrm{cal}} =
+\frac{C_{3,l}}{I_6}
+=
+\frac{d_l S}{I_6},
+\]</span></p>
+<p>where <span class="math inline">\(d_l\)</span> represents the known dilution factor applied to the U+3 (<span class="math inline">\(S\)</span>) stock solution.</p>
+<p>The measured signal ratio is</p>
+<p><span class="math display">\[
+r_l^{\mathrm{cal}} =
+\frac{A_{3,l}}{A_{6,l}},
+\]</span></p>
+<p>where <span class="math inline">\(A_{3,l}\)</span> and <span class="math inline">\(A_{6,l}\)</span> are the measured peak areas of U+3 and U+6, respectively.</p>
+<p>The calibration response is modeled as</p>
+<p><span class="math display">\[
+r_l^{\mathrm{cal}}
+\sim
+\operatorname{Normal}
+\left(
+\alpha_{\mathrm{LC}}
+\beta_{\mathrm{LC}}x_l^{\mathrm{cal}},
+\sigma_{\mathrm{LC}}
+\right).
+\]</span></p>
+<p>The calibration parameters are shared across all calibration standards.</p>
+</section>
+<section id="quantification-of-native-uracil" class="level3">
+<h3 class="anchored" data-anchor-id="quantification-of-native-uracil">Quantification of native uracil</h3>
+<p>For an unknown plasma sample, the measured response is the ratio of native uracil to the U+6 internal standard:</p>
+<p><span class="math display">\[
+r_i^{\mathrm{LC}} =
+\frac{A_{0,i}}{A_{6,i}}.
+\]</span></p>
+<p>Because U+3 is used as a surrogate analyte, the calibration relationship can be applied to native uracil under the assumption of a similar response factor.</p>
+<p>The unknown-sample response is modeled using the same calibration parameters (<span class="math inline">\(\alpha_{LC}, \beta_{LC}, \sigma_{LC}\)</span>):</p>
+<p><span class="math display">\[
+r_i^{\mathrm{LC}}
+\sim
+\operatorname{Normal}
+\left(
+\alpha_{\mathrm{LC}}+
+\beta_{\mathrm{LC}}x_i^{\mathrm{LC}},
+\sigma_{\mathrm{LC}}
+\right).
+\]</span></p>
+<p>This formulation propagates uncertainty in the calibration parameters into the inferred plasma concentrations rather than treating the estimated calibration line as known.</p>
+</section>
+</section>
+<section id="ce-uv-standard-addition-calibration" class="level2">
+<h2 class="anchored" data-anchor-id="ce-uv-standard-addition-calibration">CE-UV: standard-addition calibration</h2>
+<section id="concentration-after-standard-addition" class="level3">
+<h3 class="anchored" data-anchor-id="concentration-after-standard-addition">Concentration after standard addition</h3>
+<p>The initial plasma aliquot has volume <span class="math inline">\(V_{0,i}\)</span> and contains an unknown native uracil concentration <span class="math inline">\(C_i\)</span>.</p>
+<p>A volume <span class="math inline">\(v_{ik}\)</span> of the U+3 stock solution with concentration (<span class="math inline">\(S\)</span>) is added during the standard-addition step (<span class="math inline">\(k\)</span>).</p>
+<p>Because CE-UV cannot distinguish native uracil from U+3, the total uracil concentration after addition is</p>
+<p><span class="math display">\[
+C_{ik}^{\mathrm{total}}
+=
+\frac{
+C_i V_{0,i}+S v_{ik}
+}{
+V_{0,i}+v_{ik}
+}.
+\]</span></p>
+<p>The corresponding total volume is</p>
+<p><span class="math display">\[
+V_{ik}=V_{0,i}+v_{ik}.
+\]</span></p>
+<p>Importantly, <span class="math inline">\(v_{ik}\)</span> denotes the cumulative volume of U+3 added up to step (k), not merely the volume of the latest addition.</p>
+<p>The zero-addition measurement is retained as an observation to keep the data symmetrical along added concentrations and their responses:</p>
+<p><span class="math display">\[
+v_{i0}=0,
+\qquad
+C_{i0}^{\mathrm{total}}=C_i.
+\]</span></p>
+</section>
+<section id="standard-addition-response-model" class="level3">
+<h3 class="anchored" data-anchor-id="standard-addition-response-model">Standard-addition response model</h3>
+<p>Let <span class="math inline">\(y_{ik}^{\mathrm{CE}}\)</span> denote the measured CE-UV response for sample <span class="math inline">\((i)\)</span> after standard-addition step <span class="math inline">\((k)\)</span>.</p>
+<p>The response is modeled as</p>
+<p><span class="math display">\[
+y_{ik}^{\mathrm{CE}}
+\sim
+\operatorname{Normal}
+\left(
+\alpha_{\mathrm{CE}}+
+\beta_{\mathrm{CE}}C_{ik}^{\mathrm{total}},
+\sigma_{\mathrm{CE}}
+\right).
+\]</span></p>
+<p>The intercept, slope and residual standard deviation are shared across samples and standard-addition steps; however, they are different from the surrogate analyte calibration parameters.</p>
+<p>The model jointly estimates the unknown initial concentrations <span class="math inline">\(C_i\)</span> and the CE-UV calibration parameters (<span class="math inline">\(\alpha_{CE}, \beta_{CE}, \sigma_{CE}\)</span>).</p>
+</section>
+</section>
+<section id="sec-measure" class="level2">
+<h2 class="anchored" data-anchor-id="sec-measure">Measurement error in the calibration standard</h2>
+<p>Both analytical approaches rely on the same U+3 stock solution. Therefore, uncertainty in its actual concentration represents a shared source of measurement uncertainty. This uncertainty is incorporated into the model using a common multiplicative scaling factor <span class="math inline">\(\eta\)</span>, which is propagated through the respective dilution schemes used to prepare the LC-MS/MS calibration standards and CE-UV standard additions.</p>
+<p>The actual stock concentration <span class="math inline">\(S_{true}\)</span> is expressed as:</p>
+<p><span class="math display">\[
+S_{\mathrm{true}} = S_{\mathrm{nom}}\exp(\eta),
+\]</span></p>
+<p>where <span class="math inline">\(S_{\mathrm{nom}}\)</span> is the nominal stock concentration and <span class="math inline">\(\eta\)</span> represents the logarithmic deviation of the actual concentration from its nominal value, which is modeled as a zero-centered deviation on the log scale.</p>
+<p>Accordingly, the actual U+3 concentrations used in the two analytical procedures are:</p>
+<p><span class="math display">\[
+x_{\mathrm{LC}}^{\mathrm{cal}}
+=
+x_{\mathrm{LC,nom}}^{\mathrm{cal}}\exp(\eta),
+\]</span></p>
+<p><span class="math display">\[
+s_{\mathrm{CE}}^{\mathrm{true}}
+=
+s_{\mathrm{CE,nom}}\exp(\eta).
+\]</span></p>
+<p>The same scaling factor is applied to both procedures, preserving the covariance arising from their common stock solution. Consequently, uncertainty in the stock concentration can affect the inferred absolute concentrations while largely cancelling in the relative comparison between the two methods.</p>
+</section>
+<section id="joint-model" class="level2">
+<h2 class="anchored" data-anchor-id="joint-model">Joint model</h2>
+<p>The two analytical methods share the latent native uracil concentration <span class="math inline">\((C_i)\)</span> and the uncertain U+3 stock concentration <span class="math inline">\((S_{true})\)</span>.</p>
+<p>The shared concentration parameter connects the two measurement models by a multiplicative bias on the log scale <span class="math inline">\(\delta\)</span> instead of assuming that both need to be the same.</p>
+<p><span class="math display">\[
+C_i^{\mathrm{CE}}=C_i,
+\qquad
+C_i^{\mathrm{LC}}=C_i\exp(\delta).
+\]</span></p>
+<p>The complete likelihood can be expressed as</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\mathcal{L}(\mathbf r^{\mathrm{cal}},
+\mathbf r^{\mathrm{LC}},
+\mathbf y^{\mathrm{CE}}
+\mid \boldsymbol\theta)
+\\
+&amp;=
+\prod_l
+\mathcal{L}(r_l^{\mathrm{cal}}\mid S_{true},\boldsymbol\theta_{\mathrm{LC}})
+\\
+&amp;\quad\times
+\prod_i
+\mathcal{L}(r_i^{\mathrm{LC}}\mid C_i,\delta,
+\boldsymbol\theta_{\mathrm{LC}})
+\\
+&amp;\quad\times
+\prod_i\prod_k
+\mathcal{L}(y_{ik}^{\mathrm{CE}}\mid C_i,S_{true},
+\boldsymbol\theta_{\mathrm{CE}}).
+\end{aligned}
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\boldsymbol\theta_{\mathrm{LC}}
+=
+(\alpha_{\mathrm{LC}},
+\beta_{\mathrm{LC}},
+\sigma_{\mathrm{LC}})
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\boldsymbol\theta_{\mathrm{CE}}
+=
+(\alpha_{\mathrm{CE}},
+\beta_{\mathrm{CE}},
+\sigma_{\mathrm{CE}}).
+\]</span></p>
+<p>The joint posterior distribution is</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;p(\boldsymbol\theta, \mathbf{C}, \eta, \delta \mid
+\mathbf r^{\mathrm{cal}},
+\mathbf r^{\mathrm{LC}},
+\mathbf y^{\mathrm{CE}})
+\\
+&amp;\propto
+p(\mathbf r^{\mathrm{cal}},
+\mathbf r^{\mathrm{LC}},
+\mathbf y^{\mathrm{CE}}
+\mid\boldsymbol\theta, \mathbf{C}, \eta, \delta)
+\\
+&amp;\quad\times p(\mathbf{C})
+p(\eta)p(\delta)
+\\
+&amp;\quad\times p(\boldsymbol\theta_{\mathrm{LC}})
+p(\boldsymbol\theta_{\mathrm{CE}}).
+\end{aligned}
+\]</span></p>
+<p>The prior distributions describe the initial uncertainty in the plasma concentrations, U+3 stock concentration, relative method bias and calibration parameters.</p>
+</section>
+<section id="method-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="method-comparison">Method comparison</h2>
+<p>The multiplicative difference between the two analytical methods is described by</p>
+<p><span class="math display">\[
+R=\exp(\delta).
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+R=1
+\]</span></p>
+<p>corresponds to identical concentration scales, while values above or below one indicate systematic differences between LC-MS/MS and CE-UV.</p>
+<p>The corresponding absolute difference for sample (i) is</p>
+<p><span class="math display">\[
+\Delta_i
+=
+C_i^{\mathrm{LC}}-C_i^{\mathrm{CE}}
+=
+C_i\left[\exp(\delta)-1\right].
+\]</span></p>
+<p>Both quantities are derived from the joint posterior distribution. Consequently, their uncertainty reflects the uncertainty in the calibration procedures, stock concentration and plasma concentrations.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

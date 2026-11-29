@@ -16,7 +16,7 @@ format:
     theme: yeti
     toc: true
     toc-depth: 5
-    number-sections: false
+    number-sections: true
     fig-width: 15
     fig-height: 9
     fig-format: retina
