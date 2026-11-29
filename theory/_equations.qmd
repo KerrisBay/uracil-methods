@@ -1,10 +1,13 @@
-# Shared generative model
+---
+format: html
+toc: true
+---
 
 ## Notation and experimental design
 
 The concentration of native uracil in plasma sample $i$ is denoted by $C_i$. Each plasma sample is analyzed using LC-MS/MS and CE-UV.
 
-LC-MS/MS uses isotopically labelled uracil U+3 as a surrogate analyte and U+6 as an internal standard. CE-UV uses U+3 for standard addition but cannot distinguish between native uracil and the added surrogate analyte.
+LC-MS uses isotopically labelled uracil U+3 as a surrogate analyte and U+6 as an internal standard. CE-UV uses U+3 for standard addition but cannot distinguish between native uracil and the added surrogate analyte.
 
 The concentration of the U+3 stock solution is denoted by $S$. Its uncertainty in preparation is retained as a model parameter because the same stock solution is used for both calibration procedures (see @sec-measure).
 
@@ -12,14 +15,14 @@ The principal quantities are:
 
 - $(C_i)$: native uracil concentration in each plasma sample $i$.
 - $(S)$: U+3 stock concentration.
-- $(I_6)$: U+6 concentration used as the LC-MS/MS internal standard.
+- $(I_6)$: U+6 concentration used as the LC-MS internal standard.
 - $(\alpha_m,\beta_m,\sigma_m)$: intercept, slope and residual standard deviation for the given analytical method $m$.
 
-## LC-MS/MS: surrogate-analyte calibration
+## LC-MS: surrogate-analyte calibration
 
 ### Calibration model
 
-The LC-MS/MS calibration is based on the relationship between the concentration ratio of U+3 to U+6 and the corresponding measured signal ratio expressed as the peak area ratio.
+The LC-MS calibration is based on the relationship between the concentration ratio of U+3 to U+6 and the corresponding measured signal ratio expressed as the peak area ratio.
 
 For calibration standard $l$, the concentration ratio is
 
@@ -135,21 +138,25 @@ y_{ik}^{\mathrm{CE}}
 \right).
 $$
 
-The intercept, slope and residual standard deviation are shared across samples and standard-addition steps; however, they are different from the surrogate analyte calibration parameters. 
+The intercept, slope and residual standard deviation are shared across samples and standard-addition steps; however, they are different from the surrogate analyte calibration parameters.
 
 The model jointly estimates the unknown initial concentrations $C_i$ and the CE-UV calibration parameters ($\alpha_{CE}, \beta_{CE}, \sigma_{CE}$).
 
 ## Measurement error in the calibration standard {#sec-measure}
 
-Both analytical approaches rely on the same U+3 stock solution. Therefore, uncertainty in its actual concentration represents a shared source of measurement uncertainty. This uncertainty is incorporated into the model using a common multiplicative scaling factor $\eta$, which is propagated through the respective dilution schemes used to prepare the LC-MS/MS calibration standards and CE-UV standard additions.
+Both analytical approaches rely on the same U+3 stock solution. Therefore, uncertainty in its actual concentration represents a shared source of measurement uncertainty. This uncertainty is incorporated into the model using a common multiplicative scaling factor $\eta$, which is propagated through the respective dilution schemes used to prepare the LC-MS calibration standards and CE-UV standard additions.
 
-The actual stock concentration $S_{true}$ is expressed as:
+The actual stock concentration $S_{\mathrm{true}}$ is expressed as:
 
 $$
 S_{\mathrm{true}} = S_{\mathrm{nom}}\exp(\eta),
 $$
 
-where $S_{\mathrm{nom}}$ is the nominal stock concentration and $\eta$ represents the logarithmic deviation of the actual concentration from its nominal value, which is modeled as a zero-centered deviation on the log scale.
+where $S_{\mathrm{nom}}$ is the nominal stock concentration and $\eta$ represents the logarithmic deviation of the actual concentration from its nominal value. The uncertainty is described by a zero-centered normal prior on the logarithmic scale:
+
+$$
+\eta \sim \mathcal{N}(0,\sigma_S).
+$$
 
 Accordingly, the actual U+3 concentrations used in the two analytical procedures are:
 
@@ -167,12 +174,11 @@ $$
 
 The same scaling factor is applied to both procedures, preserving the covariance arising from their common stock solution. Consequently, uncertainty in the stock concentration can affect the inferred absolute concentrations while largely cancelling in the relative comparison between the two methods.
 
-
 ## Joint model
 
-The two analytical methods share the latent native uracil concentration $(C_i)$ and the uncertain U+3 stock concentration $(S_{true})$.
+The two analytical methods share the latent native uracil concentration $(C_i)$ and the uncertain U+3 stock concentration $(S_{\mathrm{true}})$.
 
-The shared concentration parameter connects the two measurement models by a multiplicative bias on the log scale $\delta$ instead of assuming that both need to be the same.
+The shared concentration parameter connects the two measurement models through a multiplicative method bias on the logarithmic scale, represented by $\delta$, rather than assuming that both methods necessarily yield identical concentrations:
 
 $$
 C_i^{\mathrm{CE}}=C_i,
@@ -180,7 +186,9 @@ C_i^{\mathrm{CE}}=C_i,
 C_i^{\mathrm{LC}}=C_i\exp(\delta).
 $$
 
-The complete likelihood can be expressed as
+Here, $\delta=0$ corresponds to agreement between the methods, whereas positive and negative values indicate systematically higher and lower LC-MS concentrations, respectively, relative to CE-UV (see @sec-compare).
+
+The complete likelihood can be expressed as:
 
 $$
 \begin{aligned}
@@ -191,16 +199,17 @@ $$
 \\
 &=
 \prod_l
-\mathcal{L}(r_l^{\mathrm{cal}}\mid S_{true},\boldsymbol\theta_{\mathrm{LC}})
+p(r_l^{\mathrm{cal}}\mid S_{\mathrm{true}},
+\boldsymbol\theta_{\mathrm{LC}})
 \\
 &\quad\times
 \prod_i
-\mathcal{L}(r_i^{\mathrm{LC}}\mid C_i,\delta,
+p(r_i^{\mathrm{LC}}\mid C_i,\delta,
 \boldsymbol\theta_{\mathrm{LC}})
 \\
 &\quad\times
 \prod_i\prod_k
-\mathcal{L}(y_{ik}^{\mathrm{CE}}\mid C_i,S_{true},
+p(y_{ik}^{\mathrm{CE}}\mid C_i,S_{\mathrm{true}},
 \boldsymbol\theta_{\mathrm{CE}}).
 \end{aligned}
 $$
@@ -225,11 +234,12 @@ $$
 \sigma_{\mathrm{CE}}).
 $$
 
-The joint posterior distribution is
+The joint posterior distribution is:
 
 $$
 \begin{aligned}
-&p(\boldsymbol\theta, \mathbf{C}, \eta, \delta \mid
+&p(\boldsymbol\theta,\mathbf C,\eta,\delta
+\mid
 \mathbf r^{\mathrm{cal}},
 \mathbf r^{\mathrm{LC}},
 \mathbf y^{\mathrm{CE}})
@@ -238,24 +248,28 @@ $$
 p(\mathbf r^{\mathrm{cal}},
 \mathbf r^{\mathrm{LC}},
 \mathbf y^{\mathrm{CE}}
-\mid\boldsymbol\theta, \mathbf{C}, \eta, \delta)
+\mid
+\mathbf C,\eta,\delta,\boldsymbol\theta)
 \\
-&\quad\times p(\mathbf{C})
-p(\eta)p(\delta)
+&\quad\times
+p(\mathbf C)
+p(\eta)
+p(\delta)
 \\
-&\quad\times p(\boldsymbol\theta_{\mathrm{LC}})
+&\quad\times
+p(\boldsymbol\theta_{\mathrm{LC}})
 p(\boldsymbol\theta_{\mathrm{CE}}).
 \end{aligned}
 $$
 
-The prior distributions describe the initial uncertainty in the plasma concentrations, U+3 stock concentration, relative method bias and calibration parameters.
+The prior distributions describe the initial uncertainty in the plasma concentrations, U+3 stock concentration, relative method bias and calibration parameters. The posterior distribution jointly updates these quantities using information from both analytical procedures.
 
-## Method comparison
+## Method comparison {#sec-compare}
 
 The multiplicative difference between the two analytical methods is described by
 
 $$
-R=\exp(\delta).
+R_i= \frac{C_{LC, i}}{C_{CE, i}} = \exp(\delta).
 $$
 
 Thus,
@@ -264,9 +278,13 @@ $$
 R=1
 $$
 
-corresponds to identical concentration scales, while values above or below one indicate systematic differences between LC-MS/MS and CE-UV.
+corresponds to identical concentration scales, while values above or below one indicate systematic differences between LC-MS and CE-UV:
 
-The corresponding absolute difference for sample (i) is
+$\delta = 0$ no relative method bias.
+$\delta > 0$ LC-MS estimates higher concentrations.
+$\delta < 0$ LC-MS estimates lower concentrations. 
+
+The corresponding absolute difference for sample $(i)$ is
 
 $$
 \Delta_i
@@ -277,3 +295,9 @@ C_i\left[\exp(\delta)-1\right].
 $$
 
 Both quantities are derived from the joint posterior distribution. Consequently, their uncertainty reflects the uncertainty in the calibration procedures, stock concentration and plasma concentrations.
+
+::: {.callout-note title="Absolute bias" collapse=false}
+Without external reference the absolute bias of both methods cannot be estimated independently. 
+:::
+
+For example, $\delta = 0.1$ corresponds to approximately `{r} round((exp(0.1) - 1) * 100, 1)`% higher LC-MS concentrations. 

@@ -70,35 +70,54 @@ window.Quarto = {
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#notation-and-experimental-design" id="toc-notation-and-experimental-design" class="nav-link active" data-scroll-target="#notation-and-experimental-design">Notation and experimental design</a></li>
+  <li><a href="#lc-ms-surrogate-analyte-calibration" id="toc-lc-ms-surrogate-analyte-calibration" class="nav-link" data-scroll-target="#lc-ms-surrogate-analyte-calibration">LC-MS: surrogate-analyte calibration</a>
+  <ul class="collapse">
+  <li><a href="#calibration-model" id="toc-calibration-model" class="nav-link" data-scroll-target="#calibration-model">Calibration model</a></li>
+  <li><a href="#quantification-of-native-uracil" id="toc-quantification-of-native-uracil" class="nav-link" data-scroll-target="#quantification-of-native-uracil">Quantification of native uracil</a></li>
+  </ul></li>
+  <li><a href="#ce-uv-standard-addition-calibration" id="toc-ce-uv-standard-addition-calibration" class="nav-link" data-scroll-target="#ce-uv-standard-addition-calibration">CE-UV: standard-addition calibration</a>
+  <ul class="collapse">
+  <li><a href="#concentration-after-standard-addition" id="toc-concentration-after-standard-addition" class="nav-link" data-scroll-target="#concentration-after-standard-addition">Concentration after standard addition</a></li>
+  <li><a href="#standard-addition-response-model" id="toc-standard-addition-response-model" class="nav-link" data-scroll-target="#standard-addition-response-model">Standard-addition response model</a></li>
+  </ul></li>
+  <li><a href="#sec-measure" id="toc-sec-measure" class="nav-link" data-scroll-target="#sec-measure">Measurement error in the calibration standard</a></li>
+  <li><a href="#joint-model" id="toc-joint-model" class="nav-link" data-scroll-target="#joint-model">Joint model</a></li>
+  <li><a href="#sec-compare" id="toc-sec-compare" class="nav-link" data-scroll-target="#sec-compare">Method comparison</a></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content">
 
 
 
 
-<section id="shared-generative-model" class="level1">
-<h1>Shared generative model</h1>
 <section id="notation-and-experimental-design" class="level2">
 <h2 class="anchored" data-anchor-id="notation-and-experimental-design">Notation and experimental design</h2>
 <p>The concentration of native uracil in plasma sample <span class="math inline">\(i\)</span> is denoted by <span class="math inline">\(C_i\)</span>. Each plasma sample is analyzed using LC-MS/MS and CE-UV.</p>
-<p>LC-MS/MS uses isotopically labelled uracil U+3 as a surrogate analyte and U+6 as an internal standard. CE-UV uses U+3 for standard addition but cannot distinguish between native uracil and the added surrogate analyte.</p>
-<p>The concentration of the U+3 stock solution is denoted by <span class="math inline">\(S\)</span>. Its uncertainty in preparation is retained as a model parameter because the same stock solution is used for both calibration procedures (see <a href="#sec-measure" class="quarto-xref">Section&nbsp;1.4</a>).</p>
+<p>LC-MS uses isotopically labelled uracil U+3 as a surrogate analyte and U+6 as an internal standard. CE-UV uses U+3 for standard addition but cannot distinguish between native uracil and the added surrogate analyte.</p>
+<p>The concentration of the U+3 stock solution is denoted by <span class="math inline">\(S\)</span>. Its uncertainty in preparation is retained as a model parameter because the same stock solution is used for both calibration procedures (see <a href="#sec-measure" class="quarto-xref">Section&nbsp;4</a>).</p>
 <p>The principal quantities are:</p>
 <ul>
 <li><span class="math inline">\((C_i)\)</span>: native uracil concentration in each plasma sample <span class="math inline">\(i\)</span>.</li>
 <li><span class="math inline">\((S)\)</span>: U+3 stock concentration.</li>
-<li><span class="math inline">\((I_6)\)</span>: U+6 concentration used as the LC-MS/MS internal standard.</li>
+<li><span class="math inline">\((I_6)\)</span>: U+6 concentration used as the LC-MS internal standard.</li>
 <li><span class="math inline">\((\alpha_m,\beta_m,\sigma_m)\)</span>: intercept, slope and residual standard deviation for the given analytical method <span class="math inline">\(m\)</span>.</li>
 </ul>
 </section>
-<section id="lc-msms-surrogate-analyte-calibration" class="level2">
-<h2 class="anchored" data-anchor-id="lc-msms-surrogate-analyte-calibration">LC-MS/MS: surrogate-analyte calibration</h2>
+<section id="lc-ms-surrogate-analyte-calibration" class="level2">
+<h2 class="anchored" data-anchor-id="lc-ms-surrogate-analyte-calibration">LC-MS: surrogate-analyte calibration</h2>
 <section id="calibration-model" class="level3">
 <h3 class="anchored" data-anchor-id="calibration-model">Calibration model</h3>
-<p>The LC-MS/MS calibration is based on the relationship between the concentration ratio of U+3 to U+6 and the corresponding measured signal ratio expressed as the peak area ratio.</p>
+<p>The LC-MS calibration is based on the relationship between the concentration ratio of U+3 to U+6 and the corresponding measured signal ratio expressed as the peak area ratio.</p>
 <p>For calibration standard <span class="math inline">\(l\)</span>, the concentration ratio is</p>
 <p><span class="math display">\[
 x_l^{\mathrm{cal}} =
@@ -196,12 +215,15 @@ y_{ik}^{\mathrm{CE}}
 </section>
 <section id="sec-measure" class="level2">
 <h2 class="anchored" data-anchor-id="sec-measure">Measurement error in the calibration standard</h2>
-<p>Both analytical approaches rely on the same U+3 stock solution. Therefore, uncertainty in its actual concentration represents a shared source of measurement uncertainty. This uncertainty is incorporated into the model using a common multiplicative scaling factor <span class="math inline">\(\eta\)</span>, which is propagated through the respective dilution schemes used to prepare the LC-MS/MS calibration standards and CE-UV standard additions.</p>
-<p>The actual stock concentration <span class="math inline">\(S_{true}\)</span> is expressed as:</p>
+<p>Both analytical approaches rely on the same U+3 stock solution. Therefore, uncertainty in its actual concentration represents a shared source of measurement uncertainty. This uncertainty is incorporated into the model using a common multiplicative scaling factor <span class="math inline">\(\eta\)</span>, which is propagated through the respective dilution schemes used to prepare the LC-MS calibration standards and CE-UV standard additions.</p>
+<p>The actual stock concentration <span class="math inline">\(S_{\mathrm{true}}\)</span> is expressed as:</p>
 <p><span class="math display">\[
 S_{\mathrm{true}} = S_{\mathrm{nom}}\exp(\eta),
 \]</span></p>
-<p>where <span class="math inline">\(S_{\mathrm{nom}}\)</span> is the nominal stock concentration and <span class="math inline">\(\eta\)</span> represents the logarithmic deviation of the actual concentration from its nominal value, which is modeled as a zero-centered deviation on the log scale.</p>
+<p>where <span class="math inline">\(S_{\mathrm{nom}}\)</span> is the nominal stock concentration and <span class="math inline">\(\eta\)</span> represents the logarithmic deviation of the actual concentration from its nominal value. The uncertainty is described by a zero-centered normal prior on the logarithmic scale:</p>
+<p><span class="math display">\[
+\eta \sim \mathcal{N}(0,\sigma_S).
+\]</span></p>
 <p>Accordingly, the actual U+3 concentrations used in the two analytical procedures are:</p>
 <p><span class="math display">\[
 x_{\mathrm{LC}}^{\mathrm{cal}}
@@ -217,14 +239,15 @@ s_{\mathrm{CE,nom}}\exp(\eta).
 </section>
 <section id="joint-model" class="level2">
 <h2 class="anchored" data-anchor-id="joint-model">Joint model</h2>
-<p>The two analytical methods share the latent native uracil concentration <span class="math inline">\((C_i)\)</span> and the uncertain U+3 stock concentration <span class="math inline">\((S_{true})\)</span>.</p>
-<p>The shared concentration parameter connects the two measurement models by a multiplicative bias on the log scale <span class="math inline">\(\delta\)</span> instead of assuming that both need to be the same.</p>
+<p>The two analytical methods share the latent native uracil concentration <span class="math inline">\((C_i)\)</span> and the uncertain U+3 stock concentration <span class="math inline">\((S_{\mathrm{true}})\)</span>.</p>
+<p>The shared concentration parameter connects the two measurement models through a multiplicative method bias on the logarithmic scale, represented by <span class="math inline">\(\delta\)</span>, rather than assuming that both methods necessarily yield identical concentrations:</p>
 <p><span class="math display">\[
 C_i^{\mathrm{CE}}=C_i,
 \qquad
 C_i^{\mathrm{LC}}=C_i\exp(\delta).
 \]</span></p>
-<p>The complete likelihood can be expressed as</p>
+<p>Here, <span class="math inline">\(\delta=0\)</span> corresponds to agreement between the methods, whereas positive and negative values indicate systematically higher and lower LC-MS concentrations, respectively, relative to CE-UV (see <a href="#sec-compare" class="quarto-xref">Section&nbsp;6</a>).</p>
+<p>The complete likelihood can be expressed as:</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp;\mathcal{L}(\mathbf r^{\mathrm{cal}},
@@ -234,16 +257,17 @@ C_i^{\mathrm{LC}}=C_i\exp(\delta).
 \\
 &amp;=
 \prod_l
-\mathcal{L}(r_l^{\mathrm{cal}}\mid S_{true},\boldsymbol\theta_{\mathrm{LC}})
+p(r_l^{\mathrm{cal}}\mid S_{\mathrm{true}},
+\boldsymbol\theta_{\mathrm{LC}})
 \\
 &amp;\quad\times
 \prod_i
-\mathcal{L}(r_i^{\mathrm{LC}}\mid C_i,\delta,
+p(r_i^{\mathrm{LC}}\mid C_i,\delta,
 \boldsymbol\theta_{\mathrm{LC}})
 \\
 &amp;\quad\times
 \prod_i\prod_k
-\mathcal{L}(y_{ik}^{\mathrm{CE}}\mid C_i,S_{true},
+p(y_{ik}^{\mathrm{CE}}\mid C_i,S_{\mathrm{true}},
 \boldsymbol\theta_{\mathrm{CE}}).
 \end{aligned}
 \]</span></p>
@@ -263,10 +287,11 @@ C_i^{\mathrm{LC}}=C_i\exp(\delta).
 \beta_{\mathrm{CE}},
 \sigma_{\mathrm{CE}}).
 \]</span></p>
-<p>The joint posterior distribution is</p>
+<p>The joint posterior distribution is:</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp;p(\boldsymbol\theta, \mathbf{C}, \eta, \delta \mid
+&amp;p(\boldsymbol\theta,\mathbf C,\eta,\delta
+\mid
 \mathbf r^{\mathrm{cal}},
 \mathbf r^{\mathrm{LC}},
 \mathbf y^{\mathrm{CE}})
@@ -275,29 +300,34 @@ C_i^{\mathrm{LC}}=C_i\exp(\delta).
 p(\mathbf r^{\mathrm{cal}},
 \mathbf r^{\mathrm{LC}},
 \mathbf y^{\mathrm{CE}}
-\mid\boldsymbol\theta, \mathbf{C}, \eta, \delta)
+\mid
+\mathbf C,\eta,\delta,\boldsymbol\theta)
 \\
-&amp;\quad\times p(\mathbf{C})
-p(\eta)p(\delta)
+&amp;\quad\times
+p(\mathbf C)
+p(\eta)
+p(\delta)
 \\
-&amp;\quad\times p(\boldsymbol\theta_{\mathrm{LC}})
+&amp;\quad\times
+p(\boldsymbol\theta_{\mathrm{LC}})
 p(\boldsymbol\theta_{\mathrm{CE}}).
 \end{aligned}
 \]</span></p>
-<p>The prior distributions describe the initial uncertainty in the plasma concentrations, U+3 stock concentration, relative method bias and calibration parameters.</p>
+<p>The prior distributions describe the initial uncertainty in the plasma concentrations, U+3 stock concentration, relative method bias and calibration parameters. The posterior distribution jointly updates these quantities using information from both analytical procedures.</p>
 </section>
-<section id="method-comparison" class="level2">
-<h2 class="anchored" data-anchor-id="method-comparison">Method comparison</h2>
+<section id="sec-compare" class="level2">
+<h2 class="anchored" data-anchor-id="sec-compare">Method comparison</h2>
 <p>The multiplicative difference between the two analytical methods is described by</p>
 <p><span class="math display">\[
-R=\exp(\delta).
+R_i= \frac{C_{LC, i}}{C_{CE, i}} = \exp(\delta).
 \]</span></p>
 <p>Thus,</p>
 <p><span class="math display">\[
 R=1
 \]</span></p>
-<p>corresponds to identical concentration scales, while values above or below one indicate systematic differences between LC-MS/MS and CE-UV.</p>
-<p>The corresponding absolute difference for sample (i) is</p>
+<p>corresponds to identical concentration scales, while values above or below one indicate systematic differences between LC-MS and CE-UV:</p>
+<p><span class="math inline">\(\delta = 0\)</span> no relative method bias. <span class="math inline">\(\delta &gt; 0\)</span> LC-MS estimates higher concentrations. <span class="math inline">\(\delta &lt; 0\)</span> LC-MS estimates lower concentrations.</p>
+<p>The corresponding absolute difference for sample <span class="math inline">\((i)\)</span> is</p>
 <p><span class="math display">\[
 \Delta_i
 =
@@ -306,7 +336,23 @@ C_i^{\mathrm{LC}}-C_i^{\mathrm{CE}}
 C_i\left[\exp(\delta)-1\right].
 \]</span></p>
 <p>Both quantities are derived from the joint posterior distribution. Consequently, their uncertainty reflects the uncertainty in the calibration procedures, stock concentration and plasma concentrations.</p>
-</section>
+<div class="callout callout-style-default callout-note callout-titled" title="Absolute bias">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Absolute bias
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Without external reference the absolute bias of both methods cannot be estimated independently.</p>
+</div>
+</div>
+</div>
+<p>For example, <span class="math inline">\(\delta = 0.1\)</span> corresponds to approximately <code>{r} round((exp(0.1) - 1) * 100, 1)</code>% higher LC-MS concentrations.</p>
 </section>
 
 </main>

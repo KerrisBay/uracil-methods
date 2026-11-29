@@ -3,7 +3,11 @@ title: "Uracil methods comparison"
 
 ---
 
+
+::: {.content-hidden}
 # Setup
+:::
+
 
 ```{r}
 #| label: setup
@@ -47,7 +51,7 @@ simdata_ceuv <- readRDS(here("data", "sim", "sim_data_ceuv.rds"))
 
 draws <- as_draws_df(fit)
 draws_plot <- draws %>% 
-  slice_sample(n = 500)
+  slice_sample(n = 200)
 
 # draws_prior <- as_draws_df(fit_prior)
 # draws_prior_plot <- draws_prior %>% 
@@ -60,10 +64,9 @@ draws_plot <- draws %>%
 
 #  Research question	What are we trying to estimate?
 
-# Generative model	Assumptions, dependencies, DAG
-
 {{< include theory/_equations.qmd >}}
 
+# Generative model	Assumptions, dependencies, DAG
 
 ```{mermaid}
 %%| fig-width: 6.5
